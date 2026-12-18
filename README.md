@@ -1,27 +1,34 @@
-# AimFIXER (Fabric, Minecraft 1.21.11)
+name: Build AimFIXER
 
-Client-side mod. Join any world and press **K** (rebindable: Options > Controls > Key Binds > Miscellaneous).
+on:
+  push:
+  workflow_dispatch:
 
-1. Enter your current sensitivity (%, as shown in Options > Controls > Mouse Settings) and your mouse DPI.
-2. Press **Start aim trainer**. A 6-target warm-up runs, then 5 scored rounds of 12 targets.
-3. Each round silently changes your sensitivity (about 0.55x to 1.8x your turning speed, in random order).
-   Left-click the red targets that appear around you. Esc cancels and restores your sensitivity.
-4. A quadratic fit over your time-to-hit + miss penalty picks the sensitivity where you were fastest and most accurate.
-   Click **Apply** on the results screen to save it.
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-Math: Minecraft turns `1.2 * (s*0.6+0.2)^3` degrees per mouse count (s = slider 0..1, shown as s*200 %),
-so cm/360 = 360 / (that) / DPI * 2.54. Vanilla caps sensitivity at 200 %.
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
 
-## Build
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.8.2
 
-Requires JDK 21.
+      - name: Build
+        run: gradle build
 
-    ./gradlew build        # Windows: gradlew.bat build
-
-The mod jar is `build/libs/aimfixer-1.0.0.jar`. Put it in `.minecraft/mods` with Fabric Loader 0.20.1+ and Fabric API for 1.21.11.
-For development: `./gradlew runClient`.
-
-## Tips for accurate results
-
-- Turn **Raw Input** on and mouse acceleration off.
-- Stay put in a quiet spot; results vary with how warmed up you are, so run it twice.
+      - name: Upload mod jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: AimFIXER-jar
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
