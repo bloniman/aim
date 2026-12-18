@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "aimfixer",
+	"version": "${version}",
+	"name": "AimFIXER",
+	"description": "Press a key in a world, enter your sensitivity and DPI, run an aim trainer, and AimFIXER finds the mouse sensitivity that works best for you.",
+	"authors": [
+		"AimFIXER"
+	],
+	"license": "CC0-1.0",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.aimfixer.AimFixerMod"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
