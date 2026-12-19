@@ -1,6 +1,6 @@
 package com.aimfixer;
 
-import net.minecraft.client.Camera;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
@@ -223,9 +223,8 @@ public final class Trainer {
 		if (mc.player == null) {
 			return;
 		}
-		Camera camera = mc.gameRenderer.getMainCamera();
-		camYaw = camera.getYRot();
-		camPitch = camera.getXRot();
+		camYaw = mc.player.getYRot();
+		camPitch = mc.player.getXRot();
 
 		int w = g.guiWidth();
 		int h = g.guiHeight();
